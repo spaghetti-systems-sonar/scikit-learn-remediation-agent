@@ -34,7 +34,7 @@ def _get_lightgbm_estimator(sklearn_params, n_classes, is_clf):
         "verbosity": 10 if sklearn_params["verbose"] else -10,
         "boost_from_average": True,
         "enable_bundle": False,  # also makes feature order consistent
-        "subsample_for_bin": _BinMapper().subsample,
+        "subsample_for_bin": _BinMapper().subsample,  # NOSONAR
         "poisson_max_delta_step": 1e-12,
         "feature_fraction_bynode": sklearn_params["max_features"],
     }

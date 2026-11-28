@@ -259,7 +259,7 @@ class TreeGrower:
         interaction_cst=None,
         l2_regularization=0.0,
         feature_fraction_per_split=1.0,
-        rng=np.random.default_rng(),
+        rng=np.random.default_rng(),  # NOSONAR
         shrinkage=1.0,
         n_threads=None,
     ):

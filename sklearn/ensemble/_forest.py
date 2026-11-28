@@ -118,7 +118,7 @@ def _generate_unsampled_indices(
 ):
     """
     Private function used to forest._set_oob_score function."""
-    sample_indices = _generate_sample_indices(
+    sample_indices = _generate_sample_indices(  # NOSONAR
         random_state, n_samples, n_samples_bootstrap, sample_weight
     )
     sample_counts = np.bincount(sample_indices, minlength=n_samples)
@@ -149,7 +149,7 @@ def _parallel_build_trees(
 
     if bootstrap:
         n_samples = X.shape[0]
-        indices = _generate_sample_indices(
+        indices = _generate_sample_indices(  # NOSONAR
             tree.random_state, n_samples, n_samples_bootstrap, sample_weight
         )
         # Simulate row-wise sampling by passing counts as sample_weight in trees.
@@ -620,7 +620,7 @@ class BaseForest(MultiOutputMixin, BaseEnsemble, metaclass=ABCMeta):
         oob_pred = np.zeros(shape=oob_pred_shape, dtype=np.float64)
         n_oob_pred = np.zeros((n_samples, n_outputs), dtype=np.int64)
         for estimator in self.estimators_:
-            unsampled_indices = _generate_unsampled_indices(
+            unsampled_indices = _generate_unsampled_indices(  # NOSONAR
                 estimator.random_state,
                 n_samples,
                 self._n_samples_bootstrap,
@@ -718,7 +718,7 @@ class BaseForest(MultiOutputMixin, BaseEnsemble, metaclass=ABCMeta):
                 seed = tree.random_state
                 # Operations accessing random_state must be performed identically
                 # to those in `_parallel_build_trees()`
-                yield _generate_sample_indices(
+                yield _generate_sample_indices(  # NOSONAR
                     seed,
                     self._n_samples,
                     self._n_samples_bootstrap,

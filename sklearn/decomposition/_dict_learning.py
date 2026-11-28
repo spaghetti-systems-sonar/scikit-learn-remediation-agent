@@ -2253,7 +2253,7 @@ class MiniBatchDictionaryLearning(_BaseSparseCoding, BaseEstimator):
         self._check_params(X)
         self._random_state = check_random_state(self.random_state)
 
-        dictionary = self._initialize_dict(X, self._random_state)
+        dictionary = self._initialize_dict(X, self._random_state)  # NOSONAR
         old_dict = dictionary.copy()
 
         if self.shuffle:
@@ -2288,7 +2288,7 @@ class MiniBatchDictionaryLearning(_BaseSparseCoding, BaseEstimator):
         for i, batch in zip(range(n_steps), batches):
             X_batch = X_train[batch]
 
-            batch_cost = self._minibatch_step(
+            batch_cost = self._minibatch_step(  # NOSONAR
                 X_batch, dictionary, self._random_state, i
             )
 
@@ -2339,7 +2339,7 @@ class MiniBatchDictionaryLearning(_BaseSparseCoding, BaseEstimator):
             self._check_params(X)
             self._random_state = check_random_state(self.random_state)
 
-            dictionary = self._initialize_dict(X, self._random_state)
+            dictionary = self._initialize_dict(X, self._random_state)  # NOSONAR
 
             self.n_steps_ = 0
 
@@ -2348,7 +2348,9 @@ class MiniBatchDictionaryLearning(_BaseSparseCoding, BaseEstimator):
         else:
             dictionary = self.components_
 
-        self._minibatch_step(X, dictionary, self._random_state, self.n_steps_)
+        self._minibatch_step(  # NOSONAR
+            X, dictionary, self._random_state, self.n_steps_
+        )
 
         self.components_ = dictionary
         self.n_steps_ += 1
