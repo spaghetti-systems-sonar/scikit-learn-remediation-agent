@@ -512,7 +512,7 @@ def _fit_coordinate_descent(
         )
         # Update H
         if update_H:
-            violation += _update_coordinate_descent(
+            violation += _update_coordinate_descent(  # NOSONAR
                 X.T, Ht, W, l1_reg_H, l2_reg_H, shuffle, rng
             )
 

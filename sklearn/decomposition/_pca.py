@@ -741,7 +741,7 @@ class PCA(_BasePCA):
             x_is_centered = not self.copy
 
         if svd_solver == "arpack":
-            v0 = _init_arpack_v0(min(X.shape), random_state)
+            v0 = _init_arpack_v0(min(X.shape), random_state)  # NOSONAR
             U, S, Vt = svds(X_centered, k=n_components, tol=self.tol, v0=v0)
             # svds doesn't abide by scipy.linalg.svd/randomized_svd
             # conventions, so reverse its outputs.

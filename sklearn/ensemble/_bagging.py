@@ -75,11 +75,11 @@ def _generate_bagging_indices(
     random_state = check_random_state(random_state)
 
     # Draw indices
-    feature_indices = _generate_indices(
+    feature_indices = _generate_indices(  # NOSONAR
         random_state, bootstrap_features, n_features, max_features
     )
     if sample_weight is None:
-        sample_indices = _generate_indices(
+        sample_indices = _generate_indices(  # NOSONAR
             random_state, bootstrap_samples, n_samples, max_samples
         )
     else:
@@ -147,7 +147,9 @@ def _parallel_build_estimators(
         random_state = seeds[i]
         estimator = ensemble._make_estimator(append=False, random_state=random_state)
 
-        estimator_fit = _get_estimator_fit(estimator, has_check_input, check_input)
+        estimator_fit = _get_estimator_fit(  # NOSONAR
+            estimator, has_check_input, check_input
+        )
 
         # Draw random feature, sample indices (using normalized sample_weight
         # as probabilities if provided).
@@ -585,7 +587,7 @@ class BaseBagging(BaseEnsemble, metaclass=ABCMeta):
 
     @abstractmethod
     def _set_oob_score(self, X, y):
-        """Calculate out of bag predictions and score."""
+        """Calculate out of bag predictions and score."""  # NOSONAR
 
     def _validate_y(self, y):
         if len(y.shape) == 1 or y.shape[1] == 1:

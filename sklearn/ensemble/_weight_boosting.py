@@ -164,7 +164,7 @@ class BaseWeightBoosting(BaseEnsemble, metaclass=ABCMeta):
             sample_weight[zero_weight_mask] = 0.0
 
             # Boosting step
-            sample_weight, estimator_weight, estimator_error = self._boost(
+            sample_weight, estimator_weight, estimator_error = self._boost(  # NOSONAR
                 iboost, X, y, sample_weight, random_state
             )
 

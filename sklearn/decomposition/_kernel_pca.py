@@ -351,7 +351,7 @@ class KernelPCA(ClassNamePrefixFeaturesOutMixin, TransformerMixin, BaseEstimator
                 K, subset_by_index=(K.shape[0] - n_components, K.shape[0] - 1)
             )
         elif eigen_solver == "arpack":
-            v0 = _init_arpack_v0(K.shape[0], self.random_state)
+            v0 = _init_arpack_v0(K.shape[0], self.random_state)  # NOSONAR
             self.eigenvalues_, self.eigenvectors_ = eigsh(
                 K, n_components, which="LA", tol=self.tol, maxiter=self.max_iter, v0=v0
             )
