@@ -292,7 +292,7 @@ class TargetEncoder(OneToOneFeatureMixin, _BaseEncoder):
                 FutureWarning,
             )
         shuffle = True if self.shuffle == "deprecated" else self.shuffle
-        cv_kwargs = {"shuffle": shuffle}
+        cv_kwargs = {"shuffle": shuffle, "random_state": None}
         if self.random_state != "deprecated":
             cv_kwargs["random_state"] = self.random_state
         return cv_kwargs
@@ -357,8 +357,6 @@ class TargetEncoder(OneToOneFeatureMixin, _BaseEncoder):
 
         # TODO(1.11): pass shuffle=True to keep backwards compatibility for default
         # inputs (will be ignored in `check_cv` if a cv object is passed);
-        # `random_state` already defaults to `None` in `check_cv` and doesn't need to
-        # be passed here
         cv = check_cv(
             self.cv,
             y,

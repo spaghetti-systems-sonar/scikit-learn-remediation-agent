@@ -7,6 +7,7 @@
 
 import argparse
 import json
+import os
 import re
 import sys
 from urllib.request import urlopen
@@ -55,6 +56,17 @@ def get_file_size(version):
         file_path = f"scikit-learn-docs.{file_extension}"
         if path_details["name"] == file_path:
             return human_readable_data_quantity(path_details["size"], 1000)
+
+
+def safe_path(path):
+    """Return a path only when it is contained in the current directory."""
+    resolved_path = os.path.realpath(path)
+    current_directory = os.path.realpath(os.getcwd())
+    if resolved_path != current_directory and not resolved_path.startswith(
+        current_directory + os.sep
+    ):
+        raise ValueError(f"Path {path!r} is outside the current directory.")
+    return resolved_path
 
 
 parser = argparse.ArgumentParser()
@@ -133,10 +145,10 @@ for i, name in enumerate(
         )
     rst_content.append(out)
 
-with open(args.rst, "w", encoding="utf-8") as f:
+with open(safe_path(args.rst), "w", encoding="utf-8") as f:
     f.write("\n".join(rst_content) + "\n")
 print(f"Written {args.rst}")
 
-with open(args.json, "w", encoding="utf-8") as f:
+with open(safe_path(args.json), "w", encoding="utf-8") as f:
     json.dump(json_content, f, indent=2)
 print(f"Written {args.json}")

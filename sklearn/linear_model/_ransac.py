@@ -511,7 +511,7 @@ class RANSACRegressor(
         check_consistent_length(X, y)
 
         random_state = check_random_state(self.random_state)
-        estimator = self._resolve_estimator(random_state)
+        estimator = self._resolve_estimator(random_state=random_state)
         min_samples = self._resolve_min_samples(
             estimator, X.shape[1], X.shape[0]
         )
