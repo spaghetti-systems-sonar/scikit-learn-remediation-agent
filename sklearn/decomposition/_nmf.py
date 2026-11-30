@@ -507,7 +507,7 @@ def _fit_coordinate_descent(
         violation = 0.0
 
         # Update W
-        violation += _update_coordinate_descent(
+        violation += _update_coordinate_descent(  # NOSONAR
             X, W, Ht, l1_reg_W, l2_reg_W, shuffle, rng
         )
         # Update H
