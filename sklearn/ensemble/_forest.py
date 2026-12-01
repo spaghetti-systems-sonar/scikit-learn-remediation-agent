@@ -394,7 +394,8 @@ class BaseForest(MultiOutputMixin, BaseEnsemble, metaclass=ABCMeta):
 
         n_more_estimators = self.n_estimators - len(self.estimators_)
 
-        self._build_trees(
+        # Preserve the estimator's externally configurable random state.
+        self._build_trees(  # NOSONAR(S6709)
             n_more_estimators,
             X,
             y,

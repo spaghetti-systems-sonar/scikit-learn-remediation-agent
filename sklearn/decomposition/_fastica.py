@@ -708,7 +708,10 @@ class FastICA(ClassNamePrefixFeaturesOutMixin, TransformerMixin, BaseEstimator):
             # 2.0 and the line below
             X1 = as_float_array(XT, copy=False)  # copy has been taken care of
 
-        w_init = self._resolve_w_init(n_components, random_state, X1.dtype)
+        # Preserve the estimator's externally configurable random state.
+        w_init = self._resolve_w_init(  # NOSONAR(S6709)
+            n_components, random_state, X1.dtype
+        )
 
         kwargs = {
             "tol": self.tol,

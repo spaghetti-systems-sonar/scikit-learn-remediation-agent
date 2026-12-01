@@ -99,7 +99,8 @@ def _update_doc_distribution(
     n_samples, n_features = X.shape
     n_topics = exp_topic_word_distr.shape[0]
 
-    doc_topic_distr = _init_doc_topic_distr(
+    # A missing random state intentionally uses deterministic initialization.
+    doc_topic_distr = _init_doc_topic_distr(  # NOSONAR(S6709)
         random_state, n_samples, n_topics, X.dtype
     )
 
