@@ -504,23 +504,34 @@ def _spectral_embedding(
 
     if eigen_solver == "arpack":
         embedding, laplacian, eigen_solver = _solve_arpack(
-            laplacian, n_components, random_state, eigen_tol, norm_laplacian, dd
+            laplacian,
+            n_components,
+            random_state=random_state,
+            eigen_tol=eigen_tol,
+            norm_laplacian=norm_laplacian,
+            dd=dd,
         )
     elif eigen_solver == "amg":
         embedding = _solve_amg(
             laplacian,
             n_components,
-            random_state,
-            eigen_tol,
-            norm_laplacian,
-            dd,
-            pyamg_supports_sparray,
-            smoothed_aggregation_solver,
+            random_state=random_state,
+            eigen_tol=eigen_tol,
+            norm_laplacian=norm_laplacian,
+            dd=dd,
+            pyamg_supports_sparray=pyamg_supports_sparray,
+            smoothed_aggregation_solver=smoothed_aggregation_solver,
         )
 
     if eigen_solver == "lobpcg":
         embedding = _solve_lobpcg(
-            laplacian, n_nodes, n_components, random_state, eigen_tol, norm_laplacian, dd
+            laplacian,
+            n_nodes,
+            n_components,
+            random_state=random_state,
+            eigen_tol=eigen_tol,
+            norm_laplacian=norm_laplacian,
+            dd=dd,
         )
 
     embedding = _deterministic_vector_sign_flip(embedding)

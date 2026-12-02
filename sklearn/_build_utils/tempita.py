@@ -12,6 +12,17 @@ from Cython import Tempita as tempita
 # cython.tempita or numpy/npy_tempita.
 
 
+def safe_path(path):
+    """Return a path only when it is contained in the current directory."""
+    resolved_path = os.path.realpath(path)
+    current_directory = os.path.realpath(os.getcwd())
+    if resolved_path != current_directory and not resolved_path.startswith(
+        current_directory + os.sep
+    ):
+        raise ValueError(f"Path {path!r} is outside the current directory.")
+    return resolved_path
+
+
 def process_tempita(fromfile, outfile=None):
     """Process tempita templated file and write out the result.
 
@@ -19,13 +30,13 @@ def process_tempita(fromfile, outfile=None):
     E.g. processing `template.c.in` generates `template.c`.
 
     """
-    with open(fromfile, "r", encoding="utf-8") as f:
+    with open(safe_path(fromfile), "r", encoding="utf-8") as f:
         template_content = f.read()
 
     template = tempita.Template(template_content)
     content = template.substitute()
 
-    with open(outfile, "w", encoding="utf-8") as f:
+    with open(safe_path(outfile), "w", encoding="utf-8") as f:
         f.write(content)
 
 

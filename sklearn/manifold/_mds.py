@@ -147,7 +147,7 @@ def _smacof_single(
     dissimilarities_flat = ((1 - np.tri(n_samples)) * dissimilarities).ravel()
     dissimilarities_flat_w = dissimilarities_flat[dissimilarities_flat != 0]
     X, n_components = _smacof_single_init(
-        init, n_samples, n_components, random_state
+        init, n_samples, n_components, random_state=random_state
     )
     distances = euclidean_distances(X)
 

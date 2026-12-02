@@ -12,6 +12,17 @@ VCOMP140_SRC_PATH = "C:\\Windows\\System32\\vcomp140.dll"
 MSVCP140_SRC_PATH = "C:\\Windows\\System32\\msvcp140.dll"
 
 
+def safe_path(path):
+    """Return a path only when it is contained in the current directory."""
+    resolved_path = op.realpath(path)
+    current_directory = op.realpath(os.getcwd())
+    if resolved_path != current_directory and not resolved_path.startswith(
+        current_directory + os.sep
+    ):
+        raise ValueError(f"Path {path!r} is outside the current directory.")
+    return resolved_path
+
+
 def make_distributor_init_64_bits(
     distributor_init,
     vcomp140_dll_filename,
@@ -57,6 +68,7 @@ def make_distributor_init_64_bits(
 
 def main(wheel_dirname):
     """Embed vcomp140.dll and msvcp140.dll."""
+    wheel_dirname = safe_path(wheel_dirname)
     if not op.exists(VCOMP140_SRC_PATH):
         raise ValueError(f"Could not find {VCOMP140_SRC_PATH}.")
 
@@ -69,8 +81,8 @@ def main(wheel_dirname):
     vcomp140_dll_filename = op.basename(VCOMP140_SRC_PATH)
     msvcp140_dll_filename = op.basename(MSVCP140_SRC_PATH)
 
-    target_folder = op.join(wheel_dirname, TARGET_FOLDER)
-    distributor_init = op.join(wheel_dirname, DISTRIBUTOR_INIT)
+    target_folder = safe_path(op.join(wheel_dirname, TARGET_FOLDER))
+    distributor_init = safe_path(op.join(wheel_dirname, DISTRIBUTOR_INIT))
 
     # Create the "sklearn/.libs" subfolder
     if not op.exists(target_folder):

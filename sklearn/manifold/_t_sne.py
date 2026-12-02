@@ -922,7 +922,9 @@ class TSNE(ClassNamePrefixFeaturesOutMixin, TransformerMixin, BaseEstimator):
         else:
             P = self._compute_joint_probabilities_nn(X, n_samples)
 
-        X_embedded = self._initialize_embedding(X, n_samples, random_state)
+        X_embedded = self._initialize_embedding(
+            X, n_samples, random_state=random_state
+        )
 
         # Degrees of freedom of the Student's t-distribution. The suggestion
         # degrees_of_freedom = n_components - 1 comes from

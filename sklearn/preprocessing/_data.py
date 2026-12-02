@@ -2916,7 +2916,7 @@ class QuantileTransformer(OneToOneFeatureMixin, TransformerMixin, BaseEstimator)
         for feature_idx in range(n_features):
             column_nnz_data = X.data[X.indptr[feature_idx] : X.indptr[feature_idx + 1]]
             column_data = self._sparse_column_data(
-                column_nnz_data, n_samples, X.dtype, random_state
+                column_nnz_data, n_samples, X.dtype, random_state=random_state
             )
 
             if not column_data.size:
