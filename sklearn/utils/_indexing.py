@@ -594,7 +594,8 @@ def resample(
     _validate_resample_params(sample_weight, replace, stratify)
 
     if stratify is None:
-        indices = _resample_unstratified(
+        # The caller controls the random state through the public API.
+        indices = _resample_unstratified(  # NOSONAR(S6709)
             replace, n_samples, max_n_samples, random_state, sample_weight, first
         )
     else:

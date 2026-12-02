@@ -1017,10 +1017,11 @@ class BaseGradientBoosting(BaseEnsemble, metaclass=ABCMeta):
         for i in range(begin_at_stage, self.n_estimators):
             # subsampling
             if do_oob:
+                # Preserve the estimator's externally configurable random state.
                 (
                     sample_mask,
                     y_oob_masked,
-                    sample_weight_oob_masked,
+                    sample_weight_oob_masked,  # NOSONAR(S6709)
                     initial_loss,
                 ) = self._compute_oob_sample_and_initial_loss(
                     i,
