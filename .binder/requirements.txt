@@ -4,7 +4,8 @@ matplotlib
 scikit-image
 pandas
 seaborn
-Pillow
+Pillow==13.0.0
+certifi==2026.10.19
 sphinx-gallery
 scikit-learn
 polars
