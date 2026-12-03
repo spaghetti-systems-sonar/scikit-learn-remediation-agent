@@ -9,3 +9,4 @@ certifi==2026.10.19
 sphinx-gallery
 scikit-learn
 polars
+urllib3==2.8.0
