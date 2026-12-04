@@ -10,3 +10,4 @@ urllib3==2.8.0
 sphinx-gallery
 scikit-learn
 polars
+urllib3==2.8.0
