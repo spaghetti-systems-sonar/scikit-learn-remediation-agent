@@ -5,6 +5,7 @@ scikit-image
 pandas
 seaborn
 Pillow==13.0.0
+# Explicit security pin for CVE-2026-144304.
 certifi==2026.10.19
 urllib3==2.8.0
 sphinx-gallery
