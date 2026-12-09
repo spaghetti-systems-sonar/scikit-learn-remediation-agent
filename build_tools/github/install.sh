@@ -79,11 +79,11 @@ python_environment_install_and_activate() {
 
         echo "Installing Cython from latest sources"
         # NO_CYTHON_COMPILE=true installs Cython as a pure Python package (faster install)
-        NO_CYTHON_COMPILE=true pip install https://github.com/cython/cython/archive/master.zip
+        NO_CYTHON_COMPILE=true pip install --only-binary :all: --no-binary Cython https://github.com/cython/cython/archive/master.zip
         echo "Installing joblib from latest sources"
-        pip install https://github.com/joblib/joblib/archive/master.zip
+        pip install --only-binary :all: --no-binary joblib https://github.com/joblib/joblib/archive/master.zip
         echo "Installing pillow from latest sources"
-        pip install https://github.com/python-pillow/Pillow/archive/main.zip
+        pip install --only-binary :all: --no-binary Pillow https://github.com/python-pillow/Pillow/archive/main.zip
     fi
 }
 
@@ -116,7 +116,7 @@ scikit_learn_install() {
         # Check that pip can automatically build scikit-learn with the build
         # dependencies specified in pyproject.toml using an isolated build
         # environment:
-        pip install --verbose .
+        pip install --verbose --only-binary :all: --no-binary scikit-learn .
     else
         if [[ "$UNAMESTR" == "MINGW64"* ]]; then
            # Needed on Windows CI to compile with Visual Studio compiler
@@ -126,7 +126,7 @@ scikit_learn_install() {
         fi
         # Use the pre-installed build dependencies and build directly in the
         # current environment.
-        pip install --verbose --no-build-isolation --editable . $ADDITIONAL_PIP_OPTIONS
+        pip install --verbose --only-binary :all: --no-binary scikit-learn --no-build-isolation --editable . $ADDITIONAL_PIP_OPTIONS
     fi
 
     ccache -s || echo "ccache not installed, skipping ccache statistics"
